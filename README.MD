@@ -210,7 +210,23 @@ The scheduler keeps track of each worker pico in a fsm with 5 states:
 
 The scheduler continuously iterates over the workers and services each one's current state. Since every worker has its own state, the scheduler can dispatch a new job to an available worker while other workers are still computing or returning results. This approach avoids waiting for one worker to finish before assigning work to another. It also allows the master to keep track of job assignments, collect completed results, and update the corresponding output matrix elements. It also is responsible for breaking up the matrix into jobs for the worker picos.
 
+
 ### SD Card
+The master Pico communicates with a MicroSD card module through a 4-pin SPI interface. The use of an SD card allows the system to load input matrices and store computed results outside of internal flash and RAM. Data is stored directly in raw 512-byte sectors (`2048–2051`) to keep the storage layer lightweight.
+
+1. Master initializes the SD card:
+  - The master configures `PIO2` at 400 kHz with an internal pull-up and input synchronizer bypass on `MISO`, then clocks 96 wake-up pulses with `CS` high.
+  - The master executes the SD SPI handshake (`CMD0`, `CMD8`, `ACMD41`, and `CMD58`) to switch the card into SPI mode and read the OCR CCS bit, determining whether to use SDHC block addressing or SDSC byte addressing.
+  - Once initialization succeeds, the master switches the PIO clock divider to 25 MHz for data transfers.
+2. Master verifies or seeds the raw block layout:
+  - The master reads raw sector `2048` into a staging buffer to check for a valid `"PUDA"` header matching the configured matrix dimensions (`ROWS`, `INNER`, `COLS`).
+3. Master loads input matrices before computation:
+  - The master issues `CMD17` reads for sectors `2049` and `2050`, waiting for the `0xFE` data-start token before clocking in each 512-byte block
+  - The master discards the two trailing CRC bytes.
+4. Master writes and verifies the computed result:
+  - After all workers finish computing matrix `C`, the master copies `C` into a zero-padded 512-byte staging buffer and initiates a `CMD24` write to sector `2051`.
+  - The master sends the `0xFE` start token, clocks out the 512-byte block, checks for the card's data-accepted token (`0x05`), and polls `0xFF` until the card finishes internal NAND flash programming.
+
 
 ## Reliability
 
