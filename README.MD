@@ -267,3 +267,6 @@ Researching Pico functions and best build system practices, understanding code, 
 
 Aaditya
 Understanding how DSP core works. Debugging assembly. Setting up tool chain and repo structure. Learning Cmake. General random debugging errors. Searching through datasheet / documentation when cmd-f wasnt enough.
+
+Connor
+Across the board for learning concepts and code review. Used more heavily for PIO.
