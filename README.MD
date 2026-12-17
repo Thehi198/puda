@@ -43,7 +43,7 @@ The project was divided by between us with the aim of isolating subsystems. Conn
         ├── main.c                  // receives jobs, computes dot product, sends result back
         ├── worker_bus.c            // PIO/DMA logic to communicate with the master pico
         └── worker_bus.h            // global func defs for worker_bus
-
+```
 ## Setup
 
 ### Hardware Requirements
