@@ -1,6 +1,6 @@
 # Setup
 
-## 1. Hardware Requirements
+## Hardware Requirements
 
 - 1 Master Raspberry Pi Pico 2
 - 1–3 Worker Raspberry Pi Pico 2 boards (same as master)
@@ -8,7 +8,7 @@
 - Jumper wires
 - Regulated 3.3V power supply capable of powering all connected boards
 
-## 2. Hardware Connections
+## Hardware Connections
 
 ### Power
 
@@ -69,6 +69,8 @@ The following software is required to build and flash the project.
 | ARM GNU Toolchain | RP2350 compilation |
 | picotool | 2.3.0, firmware flashing |
 | picocom | Serial monitoring |
+
+## Flashing
 
 Use the following commands in the puda home directory to build and flash this project. Connect each pico to the laptop and 
 
