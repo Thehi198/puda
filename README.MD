@@ -32,7 +32,7 @@ The project was divided by between us with the aim of isolating subsystems. Conn
     │   ├── worker_comm.c           // wrapper for master_bus
     │   ├── worker_comm.h           // global func defs for worker_comm
     │   └── drivers
-    │       ├── sd_card.c           // PIO SPI setup, SD init (CMD0-58), blocking block read/write
+    │       ├── sd_card.c           // PIO SPI setup, SD init (CMD0-58), read/write
     │       ├── sd_card.h           // SD pinout, baud rates, block size, and public API
     │       └── sd_card.pio         // 2-instruction PIO SPI Mode 0 byte shifter
     └── worker
