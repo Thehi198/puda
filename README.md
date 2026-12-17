@@ -14,8 +14,8 @@
 
 Connect all Pico boards to a shared power supply:
 
-- `3V3` → 3.3V supply
-- `GND` → Common ground
+- Pin `3V3` → 3.3V supply
+- Pin `GND` → Common ground
 
 **Note:** Do not connect multiple independently powered 3.3V outputs together. Ensure the supply can provide sufficient current for all boards.
 
