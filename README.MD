@@ -7,41 +7,42 @@ This project aims to implement multicore and multi board parallelization for mat
 The project was divided by between us with the aim of isolating subsystems. Connor worked on the SPI interface to talk to an SD card reader. Aaditya worked on writing the multicore operations. Joseph worked on the master scheduler and inter-board communications prototols.
 
 ### File Structure
-``` c
-├── CMakeLists.txt // cmake compiler linker and definitions
-├── CMakePresets.json // cmake cli presets
-├── pico.env // target environment variables
-├── pico_sdk_import.cmake // locate SDK
-src
+```c
+├── CMakeLists.txt                  // cmake compiler, linker, and project definitions
+├── CMakePresets.json               // cmake cli presets
+├── pico.env                        // target environment variables
+├── pico_sdk_import.cmake           // locate Pico SDK
+└── src
     ├── common
-    │   ├── bus_config.h // pin configs
-    │   ├── mac_block.h //struct that holds matrix-accumulate blocks
-    │   ├── nibble_bus.c //
-    │   ├── nibble_bus.h //
-    │   ├── nibble_bus.pio //pio assembly for master-worker comms 
-    │   └── worker_job.h //struct that is sent to worker picos
+    │   ├── bus_config.h            // pin configs and bus transfer constants
+    │   ├── core1.c                 // utility functions to send and receive jobs across cores
+    │   ├── core1.h                 // global func defs for core1
+    │   ├── mac_block.h             // struct that holds multiply-accumulate blocks
+    │   ├── nibble_bus.c            // nibble packing/unpacking for blocks and results
+    │   ├── nibble_bus.h            // global func defs for nibble_bus
+    │   ├── nibble_bus.pio          // PIO assembly for master-worker 4-bit bus comms
+    │   └── worker_job.h            // struct that holds a job sent to worker picos
     ├── master
-    │   ├── CMakeLists.txt //master build config file
-    │   ├── core1.c //utility funcs to send and recieve across cores
-    │   ├── core1.h // global func defs for core1
-    │   ├── main.c // initilizes and runs the scheduler to process a matrix multiplication
-    │   ├── master_bus.c // implements logic to send and recieve data from compute picos
-    │   ├── master_bus.h //global func defs for master_bus
-    │   ├── scheduler.c //coordinates sending jobs to different compute picos as they become available
-    │   ├── scheduler.h //global func defs for scheduler
-    │   ├── worker_comm.c // wrapper for master_bus, was originally trying to put interrupt logic here
-    │   └── worker_comm.h //global func defs for worker_comm
+    │   ├── CMakeLists.txt          // master build config file
+    │   ├── main.c                  // initializes SD/scheduler, runs matmul, verifies results
+    │   ├── master_bus.c            // PIO/DMA logic to send and receive data from worker picos
+    │   ├── master_bus.h            // global func defs for master_bus
+    │   ├── scheduler.c             // coordinates sending jobs to workers as they become available
+    │   ├── scheduler.h             // global func defs for scheduler
+    │   ├── worker_comm.c           // wrapper for master_bus
+    │   ├── worker_comm.h           // global func defs for worker_comm
+    │   └── drivers
+    │       ├── sd_card.c           // PIO SPI setup, SD init (CMD0-58), blocking block read/write
+    │       ├── sd_card.h           // SD pinout, baud rates, block size, and public API
+    │       └── sd_card.pio         // 2-instruction PIO SPI Mode 0 byte shifter
     └── worker
-        ├── CMakeLists.txt // worker build config file
-        ├── compute.c // implements the mac operation
-        ├── compute.h //glocal func defs for comput
-        ├── main.c //handles recieving data and sending dot product
-        ├── worker_bus.c // communicates with the master pico
-        └── worker_bus.h //global func defs for worker_bus
-
-
-
-```
+        ├── CMakeLists.txt          // worker build config file
+        ├── compute.c               // splits MAC block across Core 0 and Core 1
+        ├── compute.h               // global func defs for compute
+        ├── mac_dsp.s               // ARM Cortex-M33 DSP assembly (SMLALD) MAC loop
+        ├── main.c                  // receives jobs, computes dot product, sends result back
+        ├── worker_bus.c            // PIO/DMA logic to communicate with the master pico
+        └── worker_bus.h            // global func defs for worker_bus
 
 ## Setup
 
