@@ -64,8 +64,11 @@ Connect all Pico boards to a shared power supply:
 
 #### SD Card
 
-Connect the SD card module to the master Pico using GPIO pins 6–9, as defined in the SD card configuration.
-
+Connect the SD card module to the master Pico using GPIO pins 6–9:
+- `GPIO6` → `SCK`
+- `GPIO7` → `MOSI` / `DI`
+- `GPIO8` → `MISO` / `DO`
+- `GPIO9` → `CS`
 The SD card is connected only to the master, which handles reading input matrices and writing computation results.
 
 #### Master-Worker Communication
