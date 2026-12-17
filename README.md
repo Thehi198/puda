@@ -14,8 +14,7 @@ The master only initiates a transfer when the corresponding worker is prepared, 
 This allows the master to distribute work across multiple workers concurrently without requiring them to operate in lockstep. If a worker is unavailable, the scheduler will just assign work to the remaining workers.
 The system can therefore operate with a single worker Pico, rather than requiring every compute node to be functional.
 
-- Hardware-assisted communication: PIO and DMA handle much of the communication independently of the CPU.
-- This reduces processor overhead during data transfers and minimizes the amount of software that must execute continuously to maintain communication.
+- Hardware-assisted communication: PIO and DMA handle much of the communication independently of the CPU. This reduces processor overhead during data transfers and minimizes the amount of software that must execute continuously to maintain communication.
 
 We chose not to implement a watchdog because our system has a different failure model from a typical standalone embedded application.
 A watchdog is particularly useful when a single controller must continuously execute a main loop and recover automatically if that loop becomes unresponsive. 
