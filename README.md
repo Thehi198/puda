@@ -72,7 +72,7 @@ The following software is required to build and flash the project.
 
 ## Flashing
 
-Use the following commands in the puda home directory to build and flash this project. Connect each pico to the laptop and 
+Use the following commands in the puda home directory to build and flash this project. Connect each pico to the laptop and use the correct picotool command for master/worker configuration.
 
 ``` c
 // only need to run once, regardless of whether you are flashing to master / worker
